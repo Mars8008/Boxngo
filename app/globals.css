@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins), "Segoe UI", sans-serif;
+}
+
+@theme {
+  --color-ink: #231f26;
+  --color-muted: #65606a;
+  --color-line: #e9e6e2;
+  --color-paper: #f8f7f5;
+  --color-field: #8e8894;
+  --color-brand: #8b5fbf;
+  --color-brand-dark: #6b3f94;
+  --color-brand-line: #ddd3ea;
+  --color-gold: #be9b6c;
+  --color-star: #c9973b;
+
+  /* Width at which the full menu fits on one line. */
+  --breakpoint-nav: 76rem;
+
+  --shadow-menu: 0 18px 40px rgb(35 31 38 / 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-dark);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-16;
+}
+
+@utility section-y {
+  @apply py-16 md:py-20 lg:py-[6.75rem];
+}
+
+@utility heading-2 {
+  @apply text-[clamp(1.8125rem,1.4rem+1.6vw,2.625rem)] leading-[1.18] font-semibold tracking-[-0.02em] text-balance;
+}
+
+@utility btn {
+  @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.625rem] border px-7 text-[0.9375rem] font-medium whitespace-nowrap transition-colors;
+}
+
+@utility btn-brand {
+  @apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark;
+}
+
+@utility btn-quiet {
+  @apply border-line bg-white text-ink hover:border-field;
+}
